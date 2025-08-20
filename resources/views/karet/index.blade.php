@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Data Karet - Sistem Kualitas Karet')
-@section('page-title', auth()->user()->isAdmin() ? 'Kelola Data Karet' : 'Riwayat Data Karet')
+@section('page-title', auth()->user()->isAdmin() ? 'Kelola Data Karet' : 'Riwayat Data Saya')
 
 @section('content')
     <div class="space-y-6">
@@ -16,17 +16,19 @@
                     @endif
                 </p>
             </div>
-            <div class="flex items-center space-x-3">
-                <!-- Filter & Search (could be added later) -->
-                <a href="{{ route('karet.create') }}"
-                    class="px-4 py-2 text-sm font-medium text-white bg-gray-700 border border-transparent rounded-md hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2">
-                    <svg class="h-4 w-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
-                    </svg>
-                    Input Data Baru
-                </a>
-            </div>
+            @if (auth()->user()->isAdmin())
+                <div class="flex items-center space-x-3">
+                    <!-- Filter & Search (could be added later) -->
+                    <a href="{{ route('karet.create') }}"
+                        class="px-4 py-2 text-sm font-medium text-white bg-gray-700 border border-transparent rounded-md hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2">
+                        <svg class="h-4 w-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                        </svg>
+                        Input Data Baru
+                    </a>
+                </div>
+            @endif
         </div>
 
         <!-- Data Table -->
@@ -138,14 +140,17 @@
                                             Anda belum menginput data kualitas karet
                                         @endif
                                     </p>
-                                    <a href="{{ route('karet.create') }}"
-                                        class="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-gray-700 border border-transparent rounded-md hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2">
-                                        <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
-                                        </svg>
-                                        Input Data Pertama
-                                    </a>
+                                    @if (auth()->user()->isOperator())
+                                        <a href="{{ route('karet.create') }}"
+                                            class="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-gray-700 border border-transparent rounded-md hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2">
+                                            <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor"
+                                                viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                                            </svg>
+                                            Input Data Pertama
+                                        </a>
+                                    @endif
                                 </td>
                             </tr>
                         @endforelse
